@@ -1,0 +1,21 @@
+{
+  "dataset_id": "bond005/sberdevices_golos_10h_crowd",
+  "revision": "e634b6b810e4d30c81b4c6d8262379fe8b9f708c",
+  "selected_files": [
+    {
+      "path": "data/test-00000-of-00003-cad0cfaddbc8fa71.parquet",
+      "size": 399298061,
+      "sha256": "02a8d822f70c3ce8eabe80206129d3b0890377f92d8715515cd40310dec4ac1e"
+    },
+    {
+      "path": "data/train-00000-of-00003-85be0fb4b3de87ab.parquet",
+      "size": 330420439,
+      "sha256": "67dda05d92e8a1bd4c8e5c74f7dd32d0e1689260b4b1f0ceb8e5fe2c9f5dce8b"
+    },
+    {
+      "path": "data/validation-00000-of-00001-58253c41d3f63473.parquet",
+      "size": 98317636,
+      "sha256": "97987326be264f6c5ddfd424d4a09e1854d643ff4b50da6b682f9943151101ac"
+    }
+  ]
+}
