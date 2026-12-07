@@ -1,0 +1,17 @@
+.venv/
+models/
+data/
+materials/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.downloads/
+*.log
+*.tmp
+experiments/cache/
+experiments/adapters/
+experiments/merged/
+results/
+experiments/*/
+experiments/*.json
+!experiments/config.json

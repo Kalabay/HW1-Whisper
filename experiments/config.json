@@ -1,0 +1,226 @@
+{
+  "model": "openai/whisper-large-v3",
+  "encoder_layers": 32,
+  "decoder_layers": [
+    32,
+    28,
+    24
+  ],
+  "removed_decoder_layers": {
+    "28": [
+      7,
+      13,
+      18,
+      24
+    ],
+    "24": [
+      4,
+      7,
+      11,
+      14,
+      17,
+      20,
+      24,
+      27
+    ]
+  },
+  "device": "mps",
+  "dtype": "float16",
+  "attention": "sdpa",
+  "use_cache": true,
+  "batch_size": 1,
+  "cpu_threads": 4,
+  "language": "russian",
+  "task": "transcribe",
+  "num_beams": 1,
+  "max_new_tokens": 128,
+  "training": {
+    "optimizer": "AdamW",
+    "weight_decay": 0,
+    "gradient_clip_norm": 1,
+    "micro_batch_size": 1,
+    "loss_scale": 128,
+    "adapter_dtype": "float32",
+    "loss_dtype": "float32",
+    "target_modules": "decoder self-attention and cross-attention q_proj and v_proj",
+    "teacher_frozen": true,
+    "base_weights_frozen": true,
+    "training_order": "shuffle the train manifest with random.Random(42), then take the first steps * accumulation examples",
+    "runs": [
+      {
+        "mode": "ce",
+        "decoder_layers": 24,
+        "steps": 10,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.0,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 40
+      },
+      {
+        "mode": "ce",
+        "decoder_layers": 24,
+        "steps": 50,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.0,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 200
+      },
+      {
+        "mode": "ce",
+        "decoder_layers": 28,
+        "steps": 10,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.0,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 40
+      },
+      {
+        "mode": "ce",
+        "decoder_layers": 28,
+        "steps": 50,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.0,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 200
+      },
+      {
+        "mode": "kd",
+        "decoder_layers": 24,
+        "steps": 10,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.5,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 40
+      },
+      {
+        "mode": "kd",
+        "decoder_layers": 24,
+        "steps": 50,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.5,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 200
+      },
+      {
+        "mode": "kd",
+        "decoder_layers": 28,
+        "steps": 10,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.5,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 40
+      },
+      {
+        "mode": "kd",
+        "decoder_layers": 28,
+        "steps": 50,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 0.5,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 200
+      },
+      {
+        "mode": "pure_kd",
+        "decoder_layers": 24,
+        "steps": 50,
+        "accumulation": 4,
+        "learning_rate": 0.0001,
+        "temperature": 2,
+        "kd_weight": 1.0,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0,
+        "seed": 42,
+        "training_samples": 200
+      }
+    ]
+  },
+  "data": {
+    "train_prepared": 512,
+    "validation": 64,
+    "extra_test_files": 128,
+    "extra_test_with_text": 126,
+    "extra_test_source_rows": [
+      64,
+      192
+    ]
+  },
+  "timing": {
+    "warmup_files": 2,
+    "files": 16,
+    "repeats": 3,
+    "student24_order": [
+      [
+        32,
+        24
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        32,
+        24
+      ]
+    ],
+    "student28_order": [
+      [
+        "base",
+        "pruned28",
+        "trained28"
+      ],
+      [
+        "pruned28",
+        "trained28",
+        "base"
+      ],
+      [
+        "trained28",
+        "base",
+        "pruned28"
+      ]
+    ],
+    "measurement": "synchronized generation on prepared features; excludes file reading, feature extraction, loading and warmup"
+  },
+  "memory": "sample process RSS, MPS live allocations and MPS driver allocations every 20 ms after warmup; these are separate metrics"
+}

@@ -1,0 +1,13 @@
+torch==2.15.0
+transformers==5.26.0
+accelerate==1.16.0
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+librosa==0.11.0
+jiwer==4.0.0
+num2words==0.5.14
+psutil==7.2.2
+huggingface-hub==2.6.0
+pyarrow==26.0.1
+peft==0.22.0
